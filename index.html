@@ -135,23 +135,29 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import {
       getDatabase, ref, push, onChildAdded, query, limitToLast, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // THAY CẤU HÌNH CỦA BẠN TỪ FIREBASE CONSOLE VÀO ĐÂY
     const firebaseConfig = {
-  apiKey: "AIzaSyBnYo1mPMXtFWz1CecljO_z9qNBelbJX6U",
-  authDomain: "ketmun-9700b.firebaseapp.com",
-  databaseURL: "https://ketmun-9700b-default-rtdb.firebaseio.com",
-  projectId: "ketmun-9700b",
-  storageBucket: "ketmun-9700b.firebasestorage.app",
-  messagingSenderId: "549222603988",
-  appId: "1:549222603988:web:5f02fb5fe24a6f5bc5ef41",
-  measurementId: "G-E25GNCRVFV"
-};
+      apiKey: "AIzaSyBnYo1mPMXtFWz1CecljO_z9qNBelbJX6U",
+      authDomain: "ketmun-9700b.firebaseapp.com",
+      databaseURL: "https://ketmun-9700b-default-rtdb.firebaseio.com",
+      projectId: "ketmun-9700b",
+      storageBucket: "ketmun-9700b.firebasestorage.app",
+      messagingSenderId: "549222603988",
+      appId: "1:549222603988:web:5f02fb5fe24a6f5bc5ef41",
+      measurementId: "G-E25GNCRVFV"
+    };
 
     const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch (_) {
+      // Bỏ qua nếu trình duyệt/adblock chặn Analytics
+    }
+
     const db = getDatabase(app);
     const messagesRef = query(ref(db, "rooms/general/messages"), limitToLast(100));
 
@@ -177,7 +183,7 @@
     }
 
     function renderMessage(id, data) {
-      if (document.getElementById("msg-" + id)) return;
+      if (!data || document.getElementById("msg-" + id)) return;
       const div = document.createElement("div");
       div.id = "msg-" + id;
       div.className = "msg" + (data.senderId === clientId ? " mine" : "");
