@@ -143,7 +143,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyBnYo1mPMXtFWz1CecljO_z9qNBelbJX6U",
       authDomain: "ketmun-9700b.firebaseapp.com",
-      databaseURL: "https://ketmun-9700b-default-rtdb.firebaseio.com",
+      databaseURL: "https://ketmun-9700b-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "ketmun-9700b",
       storageBucket: "ketmun-9700b.firebasestorage.app",
       messagingSenderId: "549222603988",
@@ -154,9 +154,7 @@
     const app = initializeApp(firebaseConfig);
     try {
       getAnalytics(app);
-    } catch (_) {
-      // Bỏ qua nếu trình duyệt/adblock chặn Analytics
-    }
+    } catch (_) {}
 
     const db = getDatabase(app);
     const messagesRef = query(ref(db, "rooms/general/messages"), limitToLast(100));
